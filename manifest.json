@@ -1,0 +1,14 @@
+{
+  "name": "Library Borrowing Tracker",
+  "short_name": "Library Tracker",
+  "description": "Keep track of library books, borrowers, and returns.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f7f7",
+  "theme_color": "#d95d8a",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

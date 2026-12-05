@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d95d8a">
+  <meta name="description" content="Keep track of library books, borrowers, and returns.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Library Tracker">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <title>Library Borrowing Tracker</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">L</span><span>Library Borrowing Tracker</span></a>
+      <div class="top-actions"><button id="install-button" type="button">Install app</button></div>
+    </header>
+
+    <section class="hero">
+      <div><p class="eyebrow">A LITTLE ORDER FOR YOUR LIBRARY</p><h1>Books in.<br><span>Books back.</span></h1><p class="hero-copy">Keep your collection organized and know which books are ready to borrow.</p></div>
+      <div class="hero-book" aria-hidden="true"><div class="book-cover"><span></span><i></i><b></b><em></em></div><div class="bookmark"></div><div class="book-pages"></div></div>
+    </section>
+
+    <section class="stats" aria-label="Library summary">
+      <article><span class="stat-icon">▤</span><div><p>Total books</p><strong id="total-count">0</strong></div></article>
+      <article><span class="stat-icon available-icon">✓</span><div><p>Available</p><strong id="available-count">0</strong></div></article>
+      <article><span class="stat-icon borrowed-icon">↗</span><div><p>Borrowed</p><strong id="borrowed-count">0</strong></div></article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel add-panel">
+        <div class="section-heading"><div><p class="eyebrow">LIBRARY COLLECTION</p><h2>Add a book</h2></div><span class="section-number">01</span></div>
+        <p class="muted">Add a title to your library list.</p>
+        <form id="book-form">
+          <label for="book-title">Book title</label>
+          <input id="book-title" type="text" maxlength="80" placeholder="e.g. The Little Prince" required>
+          <label for="book-author">Author</label>
+          <input id="book-author" type="text" maxlength="60" placeholder="e.g. Antoine de Saint-Exupéry" required>
+          <div class="book-form-actions"><button id="cancel-edit" class="cancel-button" type="button" hidden>Cancel</button><button id="book-submit" class="add-button" type="submit">＋ Add book</button></div>
+        </form>
+      </section>
+
+      <section class="panel collection-panel">
+        <div class="section-heading collection-heading"><div><p class="eyebrow">BOOKS & LOANS</p><h2>Your collection</h2></div><span id="result-count" class="result-count">0 books</span></div>
+        <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search by title or author" aria-label="Search books"></div>
+        <div class="filters" role="group" aria-label="Filter books">
+          <button class="filter active" type="button" data-filter="all">All books</button>
+          <button class="filter" type="button" data-filter="available">Available</button>
+          <button class="filter" type="button" data-filter="borrowed">Borrowed</button>
+        </div>
+        <div id="book-list" class="book-list" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <dialog id="borrow-dialog" class="borrow-dialog">
+      <form id="borrow-form" method="dialog">
+        <button class="dialog-close" type="button" id="close-dialog" aria-label="Close">×</button>
+        <p class="eyebrow">NEW LOAN</p>
+        <h2>Record a borrower</h2>
+        <p id="borrow-book-title" class="muted"></p>
+        <input id="borrow-book-id" type="hidden">
+        <label for="borrower-name">Borrower's name</label>
+        <input id="borrower-name" type="text" maxlength="60" placeholder="Enter a name" required>
+        <label for="due-date">Due date</label>
+        <input id="due-date" type="date" required>
+        <button class="add-button" type="submit">Save loan</button>
+      </form>
+    </dialog>
+
+    <footer><span>Library Borrowing Tracker</span><span>Local database · no login · saved on this device</span></footer>
+  </main>
+</body>
+</html>
